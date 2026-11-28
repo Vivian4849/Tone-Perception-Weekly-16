@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Perception Test · 16 items</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317171a%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23fdfcf8%27 font-family=%27serif%27%3E%E5%A3%B0%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-test-type="main">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">声</span>
+    <div>
+      <h1>Mandarin Tone Perception Test</h1>
+      <p class="brand-sub">Listening &amp; identification</p>
+    </div>
+  </div>
+  <span class="badge">16 items</span>
+</header>
+
+<main class="wrap">
+
+  <section id="screen-start" class="screen">
+    <div class="card">
+      <p class="eyebrow">In-class perception test</p>
+      <h2>Ready to begin</h2>
+      <p class="lead">Normally this page opens automatically after you enter your name and devices. If you opened it directly, enter your name below.</p>
+      <form id="startForm" class="form" novalidate>
+        <div class="field">
+          <label for="nameInput">Student Name <span class="req">*</span></label>
+          <input id="nameInput" name="studentName" type="text" autocomplete="name" required placeholder="Family name + given name" />
+        </div>
+        <input id="majorInput" type="hidden" value="Student" />
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div><button class="btn btn-primary btn-lg" id="startBtn" type="submit">Start the test</button></div>
+      </form>
+      <div class="notice notice-warn" id="setupWarning" hidden></div>
+      <input id="audioFiles" type="file" hidden />
+      <input id="audioFolder" type="file" hidden />
+      <p class="status-line" id="audioStatus" hidden></p>
+      <input id="keyInput" class="key-input" type="text" hidden />
+      <p class="status-line" id="keyStatus" hidden></p>
+      <button id="applyKey" type="button" hidden></button>
+      <button id="clearKey" type="button" hidden></button>
+    </div>
+  </section>
+
+  <section id="screen-test" class="screen" hidden>
+    <div class="card">
+      <div class="test-head">
+        <div>
+          <p class="eyebrow" id="whoMeta">&mdash;</p>
+          <h2 class="q-title">Item <span id="qNum">1</span> <span class="q-of">of <span id="qTotal">16</span></span></h2>
+        </div>
+        <div class="pill" id="playsPill">2 plays left</div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="bar"></div></div>
+      <div id="players" class="players"></div>
+      <div id="syllables" class="syllables"></div>
+      <p class="audio-note" id="audioNote" hidden></p>
+      <div class="test-nav">
+        <button class="btn btn-ghost" id="prevBtn" type="button">&#8592; Previous</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Next &#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-done" class="screen" hidden>
+    <div class="card">
+      <p class="eyebrow">Submitted</p>
+      <h2>Thank you, <span id="doneName">&mdash;</span></h2>
+      <p class="lead">Your answers have been recorded.</p>
+      <div class="score">
+        <div class="score-main"><span id="scoreValue">&ndash;</span><span class="score-den" id="scoreDen"></span></div>
+        <p class="score-sub" id="scoreSub"></p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="downloadBtn" type="button" hidden>Download CSV</button>
+        <button class="btn btn-ghost" id="finishBtn" type="button">Finish</button>
+      </div>
+      <p class="post-status" id="postStatus"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>Mandarin Tone Perception Test</span>
+  <span>16 items</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

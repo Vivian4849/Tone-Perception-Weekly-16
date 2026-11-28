@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mandarin Tone Perception Test</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317171a%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23fdfcf8%27 font-family=%27serif%27%3E%E5%A3%B0%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-test-type="entry">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">声</span>
+    <div>
+      <h1>Mandarin Tone Perception Test</h1>
+      <p class="brand-sub">Listening &amp; identification</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card entry-card">
+    <p class="eyebrow">Listening test</p>
+    <h2>Identify the tones you hear</h2>
+    <p class="lead">You will hear 16 short Mandarin items. For every item, two syllables are played — choose the tone of each one. You may play each sound up to twice.</p>
+
+    <p class="session-chip" id="weekChip" hidden></p>
+
+    <ul class="rules">
+      <li><span class="rule-icon">1</span> Each item has <strong>two syllables</strong>: pick a tone for Syllable 1 and one for Syllable 2.</li>
+      <li><span class="rule-icon">2</span> The four tones: <strong>1</strong> high level, <strong>2</strong> rising, <strong>3</strong> dipping, <strong>4</strong> falling.</li>
+      <li><span class="rule-icon">3</span> Each sound can be played <strong>twice at most</strong>. Going back does not reset the count.</li>
+      <li><span class="rule-icon">4</span> No answers or corrections are shown during the test.</li>
+    </ul>
+
+    <form id="startForm" class="form" novalidate>
+      <div class="field">
+        <label for="nameInput">Student Name <span class="req">*</span></label>
+        <input id="nameInput" name="studentName" type="text" autocomplete="name" required placeholder="Family name + given name" />
+      </div>
+      <div class="field">
+        <label for="listenSelect">Listening device <span class="req">*</span></label>
+        <select id="listenSelect" name="listenDevice" required>
+          <option value="">Select your earphones / speaker</option>
+          <option>Bluetooth earphones</option>
+          <option>Wired earphones</option>
+          <option>Phone speaker</option>
+          <option>Computer speaker</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="answerSelect">Answering device <span class="req">*</span></label>
+        <select id="answerSelect" name="answerDevice" required>
+          <option value="">Select your device</option>
+          <option>Phone</option>
+          <option>Computer</option>
+        </select>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div>
+        <button class="btn btn-primary btn-lg" id="startBtn" type="submit">Start the test</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Mandarin Tone Perception Test</span>
+  <span>16 items</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("startForm");
+  var nameInput = document.getElementById("nameInput");
+  var listenSelect = document.getElementById("listenSelect");
+  var answerSelect = document.getElementById("answerSelect");
+  var error = document.getElementById("formError");
+  var startBtn = document.getElementById("startBtn");
+  var weekChip = document.getElementById("weekChip");
+
+  var week = "1";
+  try {
+    var m = String(window.location.search || "").match(/[?&]w=([0-9]+)/);
+    if (m) {
+      var n = parseInt(m[1], 10);
+      if (n >= 1 && n <= 48) week = String(n);
+    }
+  } catch (err) { week = "1"; }
+
+  if (weekChip) {
+    weekChip.hidden = false;
+    weekChip.textContent = "Week " + week + " / 48";
+  }
+
+  try {
+    var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    answerSelect.value = isPhone ? "Phone" : "Computer";
+  } catch (err) { /* leave blank */ }
+
+  try {
+    var saved = JSON.parse(sessionStorage.getItem("ttp.student") || "null");
+    if (saved) {
+      if (saved.name) nameInput.value = saved.name;
+      if (saved.listen) listenSelect.value = saved.listen;
+      if (saved.answer) answerSelect.value = saved.answer;
+    }
+  } catch (err) { /* first visit */ }
+
+  [nameInput, listenSelect, answerSelect].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener("input", function () { if (!error.hidden) error.hidden = true; });
+    input.addEventListener("change", function () { if (!error.hidden) error.hidden = true; });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = nameInput.value.trim();
+    var listen = listenSelect.value;
+    var answer = answerSelect.value;
+
+    if (!name || !listen || !answer) {
+      error.hidden = false;
+      if (!name) { error.textContent = "Please enter your name before starting."; nameInput.focus(); }
+      else if (!listen) { error.textContent = "Please choose what you are listening with."; listenSelect.focus(); }
+      else { error.textContent = "Please choose the device you are answering on."; answerSelect.focus(); }
+      return;
+    }
+
+    try {
+      sessionStorage.setItem("ttp.student", JSON.stringify({ name: name, listen: listen, answer: answer }));
+    } catch (err) { /* storage blocked */ }
+
+    startBtn.disabled = true;
+    var sc = String(window.location.search || "").match(/[?&]sharecode=([^&]+)/);
+    var q = "?w=" + week +
+      "&name=" + encodeURIComponent(name) +
+      "&major=Student" +
+      "&listen=" + encodeURIComponent(listen) +
+      "&answer=" + encodeURIComponent(answer) +
+      "&session=" + encodeURIComponent(week) +
+      "&from=entry" +
+      (sc ? "&sharecode=" + sc[1] : "");
+    window.location.href = "test.html" + q;
+  });
+})();
+</script>
+</body>
+</html>
